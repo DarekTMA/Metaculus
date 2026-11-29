@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-# Po zakupie domeny dopisz:
-# Sitemap: https://zlotaraczkajawor.pl/sitemap.xml
