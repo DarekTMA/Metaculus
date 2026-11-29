@@ -137,3 +137,35 @@ details p { margin: 10px 0 0; color: #3d4843; }
   .hero__cta .btn { flex: 1 1 100%; text-align: center; }
 }
 .policy h2 { font-size: 1.2rem; margin-top: 1.6em; }
+
+/* Kalkulator wyceny */
+.calc { display: grid; grid-template-columns: minmax(0,1.6fr) minmax(0,1fr); gap: 24px; align-items: start; }
+.calc__list { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px; }
+.calc fieldset { min-width: 0; margin: 0; border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px 8px; background: #fff; }
+.calc legend { font-weight: 700; padding: 0 6px; }
+.calc__row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.calc__row:last-child { border-bottom: 0; }
+.calc__row label { min-width: 0; display: flex; gap: 8px; align-items: center; cursor: pointer; font-size: .95rem; }
+.calc__row input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--brand); flex: none; }
+.calc__qty { white-space: nowrap; font-size: .9rem; color: var(--muted); }
+.calc__qty input { width: 58px; font: inherit; padding: 4px 6px; border: 1px solid #cfc8b6; border-radius: 6px; }
+.calc__qty input:disabled { opacity: .4; }
+.calc__sum { position: sticky; top: 84px; background: var(--brand); color: #fff; border-radius: var(--radius); padding: 22px; display: grid; gap: 8px; }
+.calc__sum label { font-weight: 600; font-size: .95rem; }
+.calc__sum select { font: inherit; padding: 10px; border-radius: 8px; border: 0; }
+.calc__label { margin: 10px 0 0; font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; opacity: .8; }
+.calc__total { margin: 0; font-size: 2.4rem; font-weight: 800; color: var(--accent); line-height: 1.1; }
+.calc__note { margin: 0 0 8px; font-size: .92rem; }
+.calc__sum .btn { text-align: center; cursor: pointer; font: inherit; font-weight: 700; }
+.calc__sum .btn--ghost { color: #fff; border-color: #fff; }
+.calc__sum .btn[aria-disabled=true], .calc__sum .btn:disabled { opacity: .45; pointer-events: none; }
+.calc__fine { margin: 4px 0 0; font-size: .8rem; opacity: .8; }
+.calc__mini { display: none; }
+.hero__img { width: 100%; height: auto; border-radius: var(--radius); object-fit: cover; aspect-ratio: 4/5; }
+.gallery img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; border-radius: var(--radius); }
+@media (max-width: 860px) {
+  .calc, .calc__list { grid-template-columns: minmax(0,1fr); }
+  .calc__sum { position: static; }
+  .calc__mini { display: flex; justify-content: space-between; position: sticky; bottom: 12px; z-index: 5; padding: 14px 18px; border-radius: 12px; background: var(--brand); color: #fff; text-decoration: none; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+  .calc__mini b { color: var(--accent); }
+}

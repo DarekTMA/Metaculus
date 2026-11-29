@@ -1,4 +1,4 @@
-// Test strony: `node test.mjs` (Node 18+, bez instalowania czegokolwiek).
+// Test strony: `node build.mjs && node test.mjs` (Node 18+, bez instalowania czegokolwiek).
 // Pilnuje rzeczy, które łatwo zepsuć przy kolejnych zmianach.
 // `node test.mjs --gotowa` dodatkowo sprawdza, że nie zostały żadne [NAWIASY] do uzupełnienia.
 import { readFileSync, existsSync } from 'node:fs';
@@ -56,6 +56,24 @@ test('każda strona ma tytuł, język i viewport', () => {
     assert.match(h, /<title>[^<]{10,}<\/title>/, f);
     assert.match(h, /name="viewport"/, f);
   }
+});
+
+test('budowanie nie zostawiło pól {{...}}', () => {
+  for (const f of pages) assert.doesNotMatch(read(f), /\{\{[A-Z_]+\}\}/, f);
+});
+
+test('kalkulator ma te same ceny co cennik', () => {
+  const m = index.match(/<script id="kalk-dane" type="application\/json">([\s\S]*?)<\/script>/);
+  assert.ok(m, 'brak danych kalkulatora');
+  const k = JSON.parse(m[1]);
+  assert.ok(k.pozycje.length >= 10, 'za mało pozycji w kalkulatorze');
+  const cennik = index.slice(index.indexOf('id="cennik"'), index.indexOf('id="wycena"'));
+  for (const p of k.pozycje) {
+    const cena = Number.isInteger(p.od) ? String(p.od) : p.od.toFixed(2).replace('.', ',');
+    assert.match(cennik, new RegExp(`<td>${p.n.replace(/[()]/g, '\\$&')}[^<]*</td><td>od ${cena} zł`), `cennik: ${p.n}`);
+  }
+  assert.match(cennik, new RegExp(`od ${k.wizyta} zł`), 'minimalna wizyta');
+  assert.ok(existsSync(new URL('kalkulator.js', dir)), 'brak kalkulator.js');
 });
 
 if (process.argv.includes('--gotowa')) {

@@ -5,10 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Złota rączka Jawor – naprawy, montaż, drobne remonty | cennik</title>
   <meta name="description" content="Złota rączka w Jaworze i powiecie jaworskim: montaż mebli, karniszy i telewizorów, wymiana baterii, silikonowanie, malowanie, prace w ogrodzie. Cennik na stronie, dojazd w Jaworze gratis. Tel. [TELEFON].">
-  <!-- Po zakupie domeny odkomentuj i wpisz adres:
-  <link rel="canonical" href="https://zlotaraczkajawor.pl/">
-  <meta property="og:url" content="https://zlotaraczkajawor.pl/">
-  -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Złota rączka Jawor – naprawy i montaż w domu">
   <meta property="og:description" content="Montaż, drobna hydraulika, malowanie i prace w ogrodzie. Jawor i powiat jaworski. Cennik na stronie.">
@@ -63,6 +59,7 @@
     <nav class="nav" aria-label="Menu">
       <a href="#uslugi">Usługi</a>
       <a href="#cennik">Cennik</a>
+      <a href="#wycena">Policz cenę</a>
       <a href="#obszar">Dojazd</a>
       <a href="#faq">Pytania</a>
       <a href="#kontakt">Kontakt</a>
@@ -84,13 +81,13 @@
           <a class="btn btn--ghost" href="sms:+48[TELEFON]?body=Dzień%20dobry,%20potrzebuję%20pomocy%20przy:%20">Wyślij SMS ze zdjęciem</a>
         </div>
         <ul class="ticks">
-          <li>Cennik jawny, na tej stronie</li>
+          <li><a href="#wycena">Policz cenę od ręki</a></li>
           <li>Dojazd w Jaworze bez opłat</li>
           <li>Termin zwykle w 1–3 dni</li>
         </ul>
       </div>
       <figure class="hero__photo">
-        <!-- Podmień na swoje zdjęcie: <img src="zdjecia/ja.jpg" alt="[Imię] przy pracy" width="800" height="1000"> -->
+        <!-- Podmień na swoje zdjęcie: <img src="zdjecia/ja.jpg" alt="[IMIĘ] przy pracy" width="800" height="1000"> -->
         <div class="photo-placeholder">Tu Twoje zdjęcie<br><small>przy pracy, z twarzą</small></div>
       </figure>
     </div>
@@ -115,7 +112,7 @@
         </article>
         <article class="card">
           <h3>Drobna elektryka</h3>
-          <p>Montaż lamp i kinkietów, wymiana gniazdek i włączników. <em class="note">[Zostaw tylko, jeśli masz uprawnienia SEP]</em></p>
+          <p>Montaż lamp i kinkietów, wymiana gniazdek i włączników. Mam uprawnienia SEP.</p>
         </article>
         <article class="card">
           <h3>Malowanie i ściany</h3>
@@ -184,9 +181,34 @@
         </div>
       </div>
 
-      <p class="muted small">Dojazd poza Jawor (Bolków, gminy Męcinka, Mściwojów, Paszowice, Wądroże Wielkie): [20–40 zł] lub gratis przy zleceniu od [300 zł]. Płatność gotówką, BLIK-iem lub przelewem po wykonaniu pracy. [Jeśli jesteś zwolniony z VAT, dopisz: „Podane ceny są cenami końcowymi.”]</p>
+      <p class="muted small">Dojazd poza Jawor (Bolków, gminy Męcinka, Mściwojów, Paszowice, Wądroże Wielkie): 30 zł, a przy zleceniu od 300 zł gratis. Płatność gotówką, BLIK-iem lub przelewem po wykonaniu pracy. Podane ceny są cenami końcowymi.</p>
     </div>
   </section>
+  <section id="wycena" class="section" hidden>
+    <div class="wrap">
+      <h2>Policz cenę w 30 sekund</h2>
+      <p class="section__lead">Zaznacz, co jest do zrobienia. Zobaczysz przybliżoną cenę i jednym kliknięciem wyślesz mi listę.</p>
+      <div class="calc">
+        <div class="calc__list" id="calc-list"></div>
+        <a class="calc__mini" id="calc-mini" href="#calc-sum">Szacunkowo: <b>–</b> <span aria-hidden="true">↓</span></a>
+        <aside class="calc__sum" id="calc-sum" aria-live="polite">
+          <label for="calc-gdzie">Gdzie?</label>
+          <select id="calc-gdzie">
+            <option value="0">Jawor</option>
+            <option value="1">Bolków lub gmina powiatu jaworskiego</option>
+          </select>
+          <p class="calc__label">Szacunkowo</p>
+          <p class="calc__total" id="calc-total">–</p>
+          <p class="calc__note" id="calc-note">Zaznacz co najmniej jedną pracę.</p>
+          <a class="btn" id="calc-sms" href="#">Wyślij listę SMS-em</a>
+          <button class="btn btn--ghost" type="button" id="calc-form">Przenieś do formularza</button>
+          <p class="calc__fine">To wycena orientacyjna dla typowej pracy, bez materiałów. Dokładną cenę podam po zdjęciu lub na miejscu.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+  <script id="kalk-dane" type="application/json">{"wizyta":120,"dojazd":30,"darmowyOd":300,"tel":"","pozycje":[{"g":"Montaż","n":"Półka, lustro, obraz","od":30,"j":"szt","min":0},{"g":"Montaż","n":"Karnisz lub szyna","od":50,"j":"szt","min":0},{"g":"Montaż","n":"Szafka wisząca","od":50,"j":"szt","min":0},{"g":"Montaż","n":"Telewizor na ścianie","od":100,"j":"szt","min":0},{"g":"Montaż","n":"Komoda","od":100,"j":"szt","min":0},{"g":"Montaż","n":"Łóżko","od":150,"j":"szt","min":0},{"g":"Montaż","n":"Szafa (np. PAX)","od":250,"j":"szt","min":0},{"g":"Hydraulika","n":"Wymiana syfonu","od":60,"j":"szt","min":0},{"g":"Hydraulika","n":"Podłączenie pralki / zmywarki","od":80,"j":"szt","min":0},{"g":"Hydraulika","n":"Wymiana baterii","od":100,"j":"szt","min":0},{"g":"Hydraulika","n":"Naprawa spłuczki","od":100,"j":"szt","min":0},{"g":"Hydraulika","n":"Silikon przy wannie / prysznicu","od":120,"j":"szt","min":0},{"g":"Drzwi, okna, elektryka","n":"Wymiana klamki","od":40,"j":"szt","min":0},{"g":"Drzwi, okna, elektryka","n":"Regulacja drzwi lub okna","od":50,"j":"szt","min":0},{"g":"Drzwi, okna, elektryka","n":"Wymiana wkładki / zamka","od":60,"j":"szt","min":0},{"g":"Drzwi, okna, elektryka","n":"Gniazdko lub włącznik","od":50,"j":"szt","min":0},{"g":"Drzwi, okna, elektryka","n":"Lampa, kinkiet","od":80,"j":"szt","min":0},{"g":"Ściany i ogród","n":"Malowanie ścian i sufitów","od":18,"j":"m²","min":0},{"g":"Ściany i ogród","n":"Uzupełnianie ubytków","od":17,"j":"m²","min":0},{"g":"Ściany i ogród","n":"Koszenie trawy","od":0.8,"j":"m²","min":100}]}</script>
+  <script src="kalkulator.js" defer></script>
 
   <section id="jak" class="section">
     <div class="wrap">
@@ -213,7 +235,7 @@
       </div>
       <div>
         <h2>Kilka słów o mnie</h2>
-        <p class="note">[Napisz 2–3 zdania własnymi słowami, np.: Nazywam się [Imię]. Naprawami zajmuję się od [X] lat, wcześniej pracowałem jako [zawód]. Najbardziej lubię zlecenia, po których klient dzwoni drugi raz.]</p>
+        <p><span class="note">[Napisz w dane.json → o_mnie 2–3 zdania: od ilu lat to robisz, czym zajmowałeś się wcześniej.]</span></p>
       </div>
     </div>
   </section>
@@ -244,7 +266,7 @@
       <details><summary>Jak szybko możesz przyjechać?</summary><p>Zwykle w ciągu 1–3 dni roboczych. Pilne sprawy, np. cieknący zawór, staram się załatwić tego samego dnia.</p></details>
       <details><summary>Czy przyjeżdżasz do jednej małej rzeczy?</summary><p>Tak, ale opłaca się zebrać kilka drobiazgów. W cenie wizyty mieści się godzina pracy, więc zrobię wtedy więcej za tę samą kwotę.</p></details>
       <details><summary>Kto kupuje materiały?</summary><p>Jak wolisz. Mogę kupić części po drodze i rozliczyć je według paragonu albo możesz przygotować je wcześniej.</p></details>
-      <details><summary>Czy wystawiasz fakturę?</summary><p class="note">[Tak, wystawiam faktury / rachunki.]</p></details>
+      <details><summary>Czy wystawiasz fakturę?</summary><p>Tak, na życzenie wystawiam fakturę.</p></details>
     </div>
   </section>
 
@@ -305,7 +327,7 @@
 
 <a class="sticky-call" href="tel:+48[TELEFON]">Zadzwoń: [TELEFON]</a>
 <script>
-  // Pasek "Zadzwoń" na telefonie: ukryty na górze strony (są tam przyciski) i w sekcji kontaktu (nie zasłania formularza).
+  // Pasek "Zadzwoń" na telefonie: ukryty na górze strony (są tam przyciski) oraz w kalkulatorze i kontakcie (nie zasłania pól).
   (function () {
     var bar = document.querySelector('.sticky-call');
     var widoczne = new Set();
@@ -316,6 +338,7 @@
     });
     obs.observe(document.querySelector('.hero__cta'));
     obs.observe(document.getElementById('kontakt'));
+    var w = document.getElementById('wycena'); if (w) obs.observe(w);
   })();
 </script>
 

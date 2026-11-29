@@ -1,5 +1,6 @@
-# Netlify: publikujemy tylko folder public/ (notatki i README zostają prywatne).
+# Netlify buduje stronę z dane.json i publikuje tylko folder public/ (notatki i README zostają prywatne).
 [build]
+  command = "node build.mjs && node test.mjs"
   publish = "public"
 
 [[headers]]

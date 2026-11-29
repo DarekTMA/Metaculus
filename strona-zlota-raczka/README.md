@@ -1,33 +1,40 @@
 # Strona: Złota Rączka Jawor
 
-Strona to zwykłe pliki HTML i CSS na Netlify, tak jak przy CukrKrok. Nie potrzebuje bazy danych ani WordPressa.
+Strona to zwykłe pliki HTML i CSS na Netlify, tak jak przy CukrKrok.
 
-**Do internetu idzie tylko folder `public/`:**
-- `index.html` – strona główna z cennikiem i formularzem
-- `dziekuje.html` – strona po wysłaniu formularza
-- `polityka-prywatnosci.html` – wymagana przez RODO, bo formularz zbiera dane
-- `style.css`, `favicon.svg`, `robots.txt`
+## Jak to działa
 
-**Zostaje prywatne:**
-- `netlify.toml` – ustawienia Netlify
-- `test.mjs` – test strony: `node test.mjs`; przed publikacją `node test.mjs --gotowa` (pokazuje, co jeszcze jest w nawiasach)
-- `druk/ulotka-a6.pdf` – ulotka do skrzynek, 4 sztuki na kartce A4
-- `teksty-do-wklejenia.md` – opis do wizytówki Google, SMS z prośbą o opinię, post na Facebooka, ogłoszenie OLX, plan reklamy
-- `cennik-rynek-2026.md` – skąd wzięły się ceny (ze źródłami)
+**Wszystko wpisujesz w jednym pliku: `dane.json`.** Telefon, imię, e-mail, NIP, domenę, ceny i opis „o mnie”. Potem:
+
+```
+node build.mjs     # buduje stronę, ulotkę i teksty; wypisuje, czego jeszcze brakuje
+node test.mjs      # sprawdza stronę (Netlify robi oba kroki sam przy każdej zmianie)
+```
+
+- **Zmiana ceny** w `dane.json` zmienia jednocześnie cennik, kalkulator, ulotkę i dane dla Google.
+- **`uprawnienia_sep: false`** usuwa elektrykę z usług, cennika i kalkulatora.
+- **Zdjęcia:** wrzuć do `src/zdjecia/`. Plik `ja.jpg` trafi na górę strony, pozostałe do galerii „Moje realizacje” (nazwa pliku = podpis, np. `lazienka-silikon.jpg`).
+
+| Folder / plik | Co to jest |
+|---|---|
+| `dane.json` | jedyne miejsce, które edytujesz |
+| `src/` | szablony stron, wygląd, kalkulator |
+| `public/` | gotowa strona (generowana, to idzie do internetu) |
+| `druk/ulotka-a6.html` | ulotka do druku (Ctrl+P → A4, 4 sztuki na kartce) |
+| `teksty-do-wklejenia.md` | wizytówka Google, SMS o opinię, Facebook, OLX, plan reklamy |
+| `cennik-rynek-2026.md` | skąd wzięły się ceny |
+
+## Kalkulator wyceny
+
+Klient zaznacza prace (np. 3 karnisze + bateria), wybiera miejscowość i od razu widzi „od 290 zł”. Jednym kliknięciem wysyła listę SMS-em albo przenosi ją do formularza. Liczy: suma prac, ale nie mniej niż minimalna wizyta, plus dojazd poza Jawor, jeśli zlecenie jest mniejsze niż próg darmowego dojazdu. Tego nie mają strony konkurencji w okolicy, a klient przychodzi już z gotową listą prac.
 
 ## 1. Do uzupełnienia
 
-Wszystko w `[nawiasach kwadratowych]` w plikach z `public/` i w ulotce (`druk/ulotka-a6.html`):
+`node build.mjs` wypisuje, czego brakuje w `dane.json`. Poza tym:
 
-- [ ] `[TELEFON]` – 9 cyfr bez spacji w linkach (np. `600100200`), w tekście może być ze spacjami
-- [ ] `[EMAIL]`, `[IMIĘ NAZWISKO]`, `[NIP]`
-- [ ] Opłata za dojazd poza Jawor i próg darmowego dojazdu
-- [ ] Zatwierdzić albo poprawić ceny w sekcji Cennik
-- [ ] Elektryka: zostawić tylko z uprawnieniami SEP
-- [ ] Kilka zdań o sobie
-- [ ] Zdjęcie własne + 3–6 zdjęć przed/po (folder `zdjecia/`)
-- [ ] Faktura / rachunek, zwolnienie z VAT
-- [ ] Polityka prywatności: podstawa przekazania danych do Netlify (z umowy DPA w panelu) i data uruchomienia
+- [ ] Zatwierdzić ceny (`dane.json` → `cennik`, `stawki`, `dojazd_poza_jawor_zl`, `darmowy_dojazd_od_zl`)
+- [ ] Zdjęcia do `src/zdjecia/`
+- [ ] Polityka prywatności: podstawa przekazania danych do Netlify (z umowy DPA w panelu)
 
 ## 2. Domena
 

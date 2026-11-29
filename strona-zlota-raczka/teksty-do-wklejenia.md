@@ -26,17 +26,17 @@ Wszystkie teksty trzymają się tych samych danych co strona: nazwa, telefon, ce
 
 ## 3. SMS z prośbą o opinię (wysyłaj tego samego dnia po zleceniu)
 
-> Dzień dobry, tu [Imię], złota rączka z Jawora. Dziękuję za zlecenie! Jeśli jest Pan/Pani zadowolony/a, będę wdzięczny za krótką opinię w Google, bardzo mi to pomaga: [LINK DO OPINII]. Pozdrawiam!
+> Dzień dobry, tu [IMIĘ], złota rączka z Jawora. Dziękuję za zlecenie! Jeśli jest Pan/Pani zadowolony/a, będę wdzięczny za krótką opinię w Google, bardzo mi to pomaga: [LINK DO OPINII]. Pozdrawiam!
 
 Link do opinii znajdziesz w panelu wizytówki: „Poproś o opinie”. Nie oferuj rabatów za opinie, bo Google tego zabrania.
 
 ## 4. Post na Facebooka (grupy „Jawor – ogłoszenia”, „Jawor i okolice”)
 
-> Dzień dobry, jestem [Imię], złota rączka z Jawora 🔧
+> Dzień dobry, jestem [IMIĘ], złota rączka z Jawora 🔧
 > Montaż mebli i telewizorów, wymiana baterii, silikon w łazience, drzwi i okna, malowanie, koszenie i żywopłoty.
 > Wizyta z godziną pracy od 120 zł, dojazd po Jaworze gratis. Cena zawsze przed robotą.
 > Zadzwoń albo wyślij SMS ze zdjęciem: [TELEFON]
-> Cennik: [zlotaraczkajawor.pl]
+> Cennik: [DOMENA]
 
 Najpierw przeczytaj regulamin grupy, bo w niektórych ogłoszenia firm wolno wrzucać tylko w wybrane dni.
 
