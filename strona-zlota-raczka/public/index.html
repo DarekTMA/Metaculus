@@ -250,14 +250,47 @@
 
   <section id="kontakt" class="section contact">
     <div class="wrap contact__in">
-      <h2>Zadzwoń albo napisz</h2>
-      <p>Poniedziałek–sobota, 8:00–18:00. Jeśli nie odbiorę, oddzwonię.</p>
-      <a class="phone" href="tel:+48[TELEFON]">[TELEFON]</a>
-      <div class="hero__cta center">
-        <a class="btn btn--light" href="sms:+48[TELEFON]">SMS</a>
-        <a class="btn btn--light" href="https://wa.me/48[TELEFON]">WhatsApp</a>
-        <a class="btn btn--light" href="mailto:[EMAIL]">E-mail</a>
+      <div class="contact__call">
+        <h2>Zadzwoń albo napisz</h2>
+        <p>Poniedziałek–sobota, 8:00–18:00. Jeśli nie odbiorę, oddzwonię.</p>
+        <a class="phone" href="tel:+48[TELEFON]">[TELEFON]</a>
+        <div class="hero__cta">
+          <a class="btn btn--light" href="sms:+48[TELEFON]">SMS</a>
+          <a class="btn btn--light" href="https://wa.me/48[TELEFON]">WhatsApp</a>
+          <a class="btn btn--light" href="mailto:[EMAIL]">E-mail</a>
+        </div>
       </div>
+
+      <form class="form" name="zgloszenie" method="POST" action="/dziekuje.html"
+            data-netlify="true" netlify-honeypot="pole-bot" enctype="multipart/form-data">
+        <h3>Opisz, co trzeba zrobić</h3>
+        <p class="form__hint">Oddzwonię albo odpiszę z ceną, zwykle tego samego dnia.</p>
+        <input type="hidden" name="form-name" value="zgloszenie">
+        <p class="hidden"><label>Nie wypełniaj: <input name="pole-bot"></label></p>
+
+        <label for="f-imie">Imię</label>
+        <input id="f-imie" name="imie" autocomplete="given-name" required>
+
+        <label for="f-tel">Telefon</label>
+        <input id="f-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required>
+
+        <label for="f-miejsce">Miejscowość</label>
+        <input id="f-miejsce" name="miejscowosc" list="miejscowosci" value="Jawor">
+        <datalist id="miejscowosci">
+          <option value="Jawor"><option value="Bolków"><option value="Męcinka">
+          <option value="Mściwojów"><option value="Paszowice"><option value="Wądroże Wielkie">
+        </datalist>
+
+        <label for="f-opis">Co jest do zrobienia?</label>
+        <textarea id="f-opis" name="opis" rows="4" required placeholder="Np. wymiana baterii w kuchni i powieszenie dwóch półek"></textarea>
+
+        <label for="f-zdjecie">Zdjęcie (nieobowiązkowe, do 8 MB)</label>
+        <input id="f-zdjecie" name="zdjecie" type="file" accept="image/*">
+
+        <label class="check"><input type="checkbox" name="zgoda" required> <span>Zgadzam się na kontakt w sprawie zlecenia. Szczegóły w <a href="polityka-prywatnosci.html">polityce prywatności</a>.</span></label>
+
+        <button class="btn" type="submit">Wyślij zgłoszenie</button>
+      </form>
     </div>
   </section>
 
@@ -266,20 +299,23 @@
 <footer class="foot">
   <div class="wrap">
     <p>Złota Rączka Jawor · [IMIĘ NAZWISKO] · NIP [NIP] · 59-400 Jawor</p>
-    <p class="muted">Strona nie używa plików cookies i nie zbiera danych.</p>
+    <p class="muted">Strona nie używa plików cookies. <a href="polityka-prywatnosci.html">Polityka prywatności</a></p>
   </div>
 </footer>
 
 <a class="sticky-call" href="tel:+48[TELEFON]">Zadzwoń: [TELEFON]</a>
 <script>
-  // Pasek "Zadzwoń" na telefonie pokazuje się dopiero, gdy przyciski z góry strony znikną z ekranu.
+  // Pasek "Zadzwoń" na telefonie: ukryty na górze strony (są tam przyciski) i w sekcji kontaktu (nie zasłania formularza).
   (function () {
     var bar = document.querySelector('.sticky-call');
-    var cta = document.querySelector('.hero__cta');
+    var widoczne = new Set();
     if (!('IntersectionObserver' in window)) { bar.classList.add('is-visible'); return; }
-    new IntersectionObserver(function (e) {
-      bar.classList.toggle('is-visible', !e[0].isIntersecting);
-    }).observe(cta);
+    var obs = new IntersectionObserver(function (wpisy) {
+      wpisy.forEach(function (w) { w.isIntersecting ? widoczne.add(w.target) : widoczne.delete(w.target); });
+      bar.classList.toggle('is-visible', widoczne.size === 0);
+    });
+    obs.observe(document.querySelector('.hero__cta'));
+    obs.observe(document.getElementById('kontakt'));
   })();
 </script>
 

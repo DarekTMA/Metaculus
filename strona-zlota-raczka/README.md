@@ -1,16 +1,23 @@
 # Strona: Złota Rączka Jawor
 
-Strona to zwykłe pliki HTML i CSS. Nie potrzebuje serwera, bazy danych ani WordPressa.
+Strona to zwykłe pliki HTML i CSS na Netlify, tak jak przy CukrKrok. Nie potrzebuje bazy danych ani WordPressa.
 
-- `index.html` – treść strony
-- `style.css` – wygląd
-- `favicon.svg` – ikonka w karcie przeglądarki
-- `robots.txt` – informacja dla Google
+**Do internetu idzie tylko folder `public/`:**
+- `index.html` – strona główna z cennikiem i formularzem
+- `dziekuje.html` – strona po wysłaniu formularza
+- `polityka-prywatnosci.html` – wymagana przez RODO, bo formularz zbiera dane
+- `style.css`, `favicon.svg`, `robots.txt`
+
+**Zostaje prywatne:**
+- `netlify.toml` – ustawienia Netlify
+- `test.mjs` – test strony: `node test.mjs`; przed publikacją `node test.mjs --gotowa` (pokazuje, co jeszcze jest w nawiasach)
+- `druk/ulotka-a6.pdf` – ulotka do skrzynek, 4 sztuki na kartce A4
+- `teksty-do-wklejenia.md` – opis do wizytówki Google, SMS z prośbą o opinię, post na Facebooka, ogłoszenie OLX, plan reklamy
 - `cennik-rynek-2026.md` – skąd wzięły się ceny (ze źródłami)
 
 ## 1. Do uzupełnienia
 
-Wszystko w `[nawiasach kwadratowych]` w `index.html`:
+Wszystko w `[nawiasach kwadratowych]` w plikach z `public/` i w ulotce (`druk/ulotka-a6.html`):
 
 - [ ] `[TELEFON]` – 9 cyfr bez spacji w linkach (np. `600100200`), w tekście może być ze spacjami
 - [ ] `[EMAIL]`, `[IMIĘ NAZWISKO]`, `[NIP]`
@@ -20,6 +27,7 @@ Wszystko w `[nawiasach kwadratowych]` w `index.html`:
 - [ ] Kilka zdań o sobie
 - [ ] Zdjęcie własne + 3–6 zdjęć przed/po (folder `zdjecia/`)
 - [ ] Faktura / rachunek, zwolnienie z VAT
+- [ ] Polityka prywatności: podstawa przekazania danych do Netlify (z umowy DPA w panelu) i data uruchomienia
 
 ## 2. Domena
 
@@ -39,8 +47,14 @@ Po zakupie odkomentuj w `index.html` linie `canonical` i `og:url`, a w `robots.t
 
 ## 3. Hosting (za darmo)
 
-1. **Netlify** lub **Cloudflare Pages**: przeciągasz folder na stronę i od razu masz adres typu `zlotaraczka-jawor.netlify.app`. Potem podpinasz kupioną domenę. Certyfikat HTTPS jest w cenie.
-2. **GitHub Pages**: wymaga osobnego repozytorium (to obecne zawiera bota do Metaculusa).
+**Netlify** (jak przy CukrKrok):
+1. Najlepiej załóż osobne repozytorium, np. `DarekTMA/zlota-raczka`, i przenieś do niego ten folder. To obecne zawiera bota do Metaculusa.
+2. W Netlify: Add new site → Import from GitHub → wybierz repozytorium. Ustawienia z `netlify.toml` wczytają się same.
+3. Strona od razu działa pod adresem typu `zlotaraczka-jawor.netlify.app`. Każde wypchnięcie zmian aktualizuje ją automatycznie.
+4. **Formularz:** w Netlify → Forms → włącz wykrywanie formularzy, a w Notifications dodaj powiadomienie e-mail na swój adres. Darmowy plan obejmuje 100 zgłoszeń miesięcznie.
+5. Po zakupie domeny: Domain management → Add domain. HTTPS włącza się sam.
+
+Na szybko, bez GitHuba: Netlify Drop (app.netlify.com/drop) → przeciągnij folder `public/`. Formularz też zadziała.
 
 ## 4. Wizytówka Google (najważniejsze dla klientów z Jawora)
 

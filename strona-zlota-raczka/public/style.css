@@ -86,7 +86,20 @@ details { border-bottom: 1px solid var(--line); padding: 14px 0; }
 summary { cursor: pointer; font-weight: 600; }
 details p { margin: 10px 0 0; color: #3d4843; }
 
-.contact { background: var(--brand); color: #fff; text-align: center; }
+.contact { background: var(--brand); color: #fff; }
+.contact__in { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.contact__call a:not(.btn):not(.phone) { color: #fff; }
+.form { background: #fff; color: var(--ink); border-radius: var(--radius); padding: 24px; display: grid; gap: 6px; }
+.form h3 { margin: 0; }
+.form__hint { margin: 0 0 10px; color: var(--muted); font-size: .95rem; }
+.form label { font-weight: 600; font-size: .95rem; margin-top: 8px; }
+.form input:not([type=checkbox]), .form textarea { width: 100%; font: inherit; padding: 11px 12px; border: 1px solid #cfc8b6; border-radius: 8px; background: #fff; color: var(--ink); }
+.form input:focus, .form textarea:focus { outline: 3px solid var(--accent); outline-offset: 0; border-color: var(--brand); }
+.form .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: .9rem; }
+.form .check input { margin-top: 4px; width: 18px; height: 18px; flex: none; }
+.form .check a { color: var(--brand); }
+.form button { margin-top: 12px; cursor: pointer; font: inherit; font-weight: 700; }
+.hidden { position: absolute; left: -9999px; }
 .contact h2 { color: #fff; }
 .phone { display: inline-block; font-size: clamp(2rem, 6vw, 3rem); font-weight: 800; color: var(--accent); text-decoration: none; margin: 10px 0; }
 
@@ -110,7 +123,7 @@ details p { margin: 10px 0 0; color: #3d4843; }
 @media (max-width: 860px) {
   .nav { display: none; }
   .top__in .btn--small { margin-left: auto; }
-  .hero__in, .two-col { grid-template-columns: 1fr; gap: 28px; }
+  .hero__in, .two-col, .contact__in { grid-template-columns: 1fr; gap: 28px; }
   .photo-placeholder { aspect-ratio: 16/10; }
   .grid, .price-grid { grid-template-columns: 1fr; }
   .price-head { grid-template-columns: 1fr; }
@@ -123,3 +136,4 @@ details p { margin: 10px 0 0; color: #3d4843; }
   .steps { grid-template-columns: 1fr; }
   .hero__cta .btn { flex: 1 1 100%; text-align: center; }
 }
+.policy h2 { font-size: 1.2rem; margin-top: 1.6em; }
